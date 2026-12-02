@@ -56,7 +56,16 @@
                     <td>{{ $mhs->semester}}</td>
                     <td>
                         <a href="{{ route('mahasiswa.show', $mhs->id) }}"
-                        class="btn btn-sm btn-info">Detail</a>
+                            class="btn btn-sm btn-info">Detail</a>
+                        <a href="{{ route('mahasiswa.edit', $mhs->id) }}" class="btn btn-sm
+                            btn-warning">Edit</a>
+                        <form method="POST" action="{{ route('mahasiswa.destroy', $mhs->id) }}"
+                            class="d-inline" onsubmit="return confirm('Hapus {{ $mhs->nama
+                            }}?')">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                        </form>
                     </td>
                 </tr>
             @empty

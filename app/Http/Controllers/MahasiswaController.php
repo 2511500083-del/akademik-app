@@ -54,6 +54,45 @@ class MahasiswaController extends Controller
             ->with('success', 'Data mahasiswa berhasil ditambahkan.');
     }
 
+    public function edit(Mahasiswa $mahasiswa)
+    {
+        return view('mahasiswa.edit', [
+            'judul' => 'Ubah Mahasiswa',
+            'mahasiswa' => $mahasiswa->load('jurusan'),
+            'jurusan' => Jurusan::orderBy('nama_jurusan')->get(),
+        ]);
+    }
+
+    public function update(Request $request, Mahasiswa $mahasiswa)
+    {
+        $validated = $request->validate([
+            'nim' => 'required|string|max:20|unique:mahasiswa,nim,' .
+            $mahasiswa->id,
+            'nama' => 'required|string|max:100',
+            'jurusan_id' => 'required|exists:jurusan,id',
+            'angkatan' => 'required|integer|digits:4|min:2000|max:2026',
+            'semester' => 'required|integer|min:1|max:8',
+            'alamat' => 'nullable|string',
+        ], [
+            'nim.unique' => 'NIM sudah dipakai mahasiswa lain.',
+            'jurusan_id.exists' => 'Jurusan yang dipilih tidak valid.',
+        ]);
+
+        $mahasiswa->update($validated);
+
+        return redirect()->route('mahasiswa.index')
+            ->with('success', 'Data mahasiswa berhasil diperbarui.');
+    }
+
+    public function destroy(Mahasiswa $mahasiswa)
+    {
+        $nama = $mahasiswa->nama;
+        $mahasiswa->delete();
+
+        return redirect()->route('mahasiswa.index')
+            ->with('success', "Data mahasiswa {$nama} berhasil dihapus.");
+    }
+
     public function show(Mahasiswa $mahasiswa)
     {
         $mahasiswa->load('jurusan');

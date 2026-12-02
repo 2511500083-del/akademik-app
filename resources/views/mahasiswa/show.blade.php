@@ -15,5 +15,14 @@
     </table>
 
     <a href="{{ route('mahasiswa.index') }}" class="btn
-    btn-secondary">Kembali</a>
+        btn-secondary">Kembali</a>
+    <a href="{{ route('mahasiswa.edit', $mahasiswa->id) }}" class="btn
+        btn-warning">Edit</a>
+    <form method="POST" action="{{ route('mahasiswa.destroy', $mahasiswa->id) }}"
+        class="d-inline" onsubmit="return confirm('Hapus {{ $mahasiswa->nama
+        }}?')">
+        @csrf
+        @method('DELETE')
+        <button type="submit" class="btn btn-danger">Hapus</button>
+    </form>
 @endsection
